@@ -1,38 +1,281 @@
-.App {
-  text-align: center;
+.card:hover img{
+  transform: scale(1.3);
+  cursor: pointer;
+  transition: all .3s ease-in-out;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.card:hover{
+  cursor: pointer;
+  transition: all .3s ease-in-out;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Hover effect for submenus */
+@media (min-width: 992px) {
+  .dropdown-menu li:hover > .dropdown-menu {
+    display: block;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+ul li ul.m{
+  top: 0;
+  right: -100%;
+}
+.my-radius {
+  border-bottom-left-radius: 14px !important;
+  border-top-right-radius: 5px !important;
+
+}
+.modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.top-10{
+  top: 10px;
+}
+
+/* Light Mode Cards */
+.card {
+  background-color: #ffffff;
+  color: #212529;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode Cards */
+body.dark-mode .card {
+  background-color: #1e1e1e;  /* dark grey */
+  color: #f8f9fa;             /* light text */
+  border: 1px solid #333;
+}
+
+.card-footer{
+  background-color: #f0f0f0;
+  color: #212529;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode .card-footer {
+  background-color: #1e1e1e;  /* dark grey */
+  color: #f8f9fa !important;             /* light text */
+  border: 1px solid #333;
+}
+
+/* Normal Light Mode */
+body {
+  background-color: white;
+  color: black;
+  transition: all 0.3s ease;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: #121212;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Light mode button */
+.dark-toggle-btn {
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #121212; /* dark button for light mode */
+  color: #fff;
+  transition: 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Dark mode button */
+.card .btn {
+  background-color: #212529;
+  color: #fff;
+  transition: 0.3s ease;
+}
+.card .btn:hover {
+  background-color: #343a40; /* thoda halka sa change */
+}
+
+/* Dark mode buttons */
+body.dark-mode .card .btn {
+  background-color: #f8f9fa;
+  color: #000;
+  border: 1px solid #ccc;
+  transition: 0.3s ease;
+}
+body.dark-mode .card .btn:hover {
+  background-color: #afafaf; /* halka grey hover */
+  color: #000;
+}
+
+button {
+  border: 1px solid #ccc;
+}
+
+button:focus{
+  border: none;
+}
+
+
+/*--------------------------------------- About-------------------------- */
+/* ===== About Page Styles ===== */
+
+
+/* Animated gradient background for hero */
+.about-hero {
+  position: relative;
+  padding: 70px 0 40px;
+  background: linear-gradient(120deg, #0d6efd, #6610f2, #6f42c1);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+  color: #fff;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%;}
+  50% { background-position: 100% 50%;}
+  100% { background-position: 0% 50%;}
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-left .about-progress {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+
+/* Animated globe + satellites (pure CSS) */
+.hero-right {
+  position: relative;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+}
+
+.globe {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,0.25),
+    0 10px 40px rgba(0,0,0,0.2);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0) 40%),
+              radial-gradient(circle at 70% 70%, rgba(0,0,0,0.18), rgba(0,0,0,0) 50%),
+              #1b2a4a;
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+.orbit {
+  position: absolute;
+  inset: -18px;
+  border: 1px dashed rgba(255,255,255,0.25);
+  border-radius: 50%;
+  animation: spin 14s linear infinite;
+}
+.orbit-2 { inset: -35px; animation-duration: 18s; opacity: 0.7; }
+.orbit-3 { inset: -52px; animation-duration: 22s; opacity: 0.5; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.satellite {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #ffd166;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: orbitMove 3.5s linear infinite;
+}
+
+@keyframes orbitMove {
+  0%   { transform: translateX(-50%) rotate(0deg) translateY(-52px); }
+  100% { transform: translateX(-50%) rotate(360deg) translateY(-52px); }
+}
+
+.floating-icon {
+  position: absolute;
+  bottom: -12px;
+  right: 18px;
+  opacity: 0.95;
+  animation: floaty 3s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* bottom wave cut */
+.hero-wave {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 40px;
+  background:
+    radial-gradient(50px 20px at 25% -10px, rgba(255,255,255,0.35) 20%, transparent 21%) repeat-x,
+    linear-gradient(#fff, #fff);
+  background-size: 60px 40px, 100% 100%;
+}
+
+/* feature tiles */
+.feature-tile {
+  background: var(--tile-bg, #f8f9fa);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 16px;
+  border-radius: 16px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.feature-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.feature-icon {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: rgba(13,110,253,0.1);
+  color: #0d6efd;
+  margin-bottom: 10px;
+}
+
+/* card theming + dark mode support */
+.about-card {
+  background: var(--card-bg, #fff);
+  color: var(--card-fg, #212529);
+}
+
+/* ===== Dark Mode Support (based on body.dark-mode) ===== */
+body.dark-mode .about-hero {
+  color: #e9ecef;
+}
+
+body.dark-mode .hero-wave {
+  background:
+    radial-gradient(50px 20px at 25% -10px, rgba(255,255,255,0.22) 20%, transparent 21%) repeat-x,
+    linear-gradient(#0b0e13, #0b0e13);
+}
+
+body.dark-mode .about-card {
+  --card-bg: #0f1520;
+  --card-fg: #e9ecef;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+body.dark-mode .feature-tile {
+  --tile-bg: #0b0e13;
+  border-color: rgba(255,255,255,0.1);
+}
+body.dark-mode .feature-icon {
+  background: rgba(13,110,253,0.18);
+  color: #8cb4ff;
 }
