@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import  getBadgeColor  from '../utils/getBadgeColor';
 
 const NewsItems = (props) => {
@@ -21,7 +21,7 @@ const NewsItems = (props) => {
         <div className="card-body">
           <h5 className="card-title"> {title}</h5>
           <p className="card-text">{description}</p>
-          <Link to={newsDetails} target='_blank' className="btn btn-sm fw-medium">Read more</Link>
+          <a href={newsDetails} target='_blank' className="btn btn-sm fw-medium">Read more</a>
         </div>
         <div className="card-footer text-body-secondary">
           <small>
