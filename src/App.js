@@ -15,7 +15,7 @@ import LoadingBar from "react-top-loading-bar";
 
 const App = () => {
   const PageSize=9;
-  const apiKey = process.env.REACT_APP_NEWS_API_KEY;
+  const apiKey = process.env.REACT_APP_NEWS_API;
 
   const [country, setCountry] = useState("us");
   const [progress, setprogress] = useState(0);

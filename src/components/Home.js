@@ -103,6 +103,137 @@ const Home = (props) => {
 };
 
 export default Home;
+// -------------------------------------------------------------------------
+//  api mai sy data ko utha ky file mai save kr ky phir mai ny phir us ko show krwya
+
+// import React, { useState, useEffect } from "react";
+// import NewsItems from "./NewsItems";
+// import Spinner from "./Spinner";
+
+// const Home = (props) => {
+//   const [articles, setArticles] = useState([]);
+//   const [loading, setLoading] = useState(false);
+//   const [page, setPage] = useState(1);
+//   const [totalResults, setTotalResults] = useState(0);
+
+//   let type ="sports"
+//   const capatalize = (string) => {
+//     return string.charAt(0).toUpperCase() + string.slice(1);
+//   };
+
+//   useEffect(() => {
+//     document.title = `${capatalize(type)} - NewsJunction`;
+//     fetchnews();
+//     // eslint-disable-next-line
+//   }, [page]);
+
+//   const fetchnews = async () => {
+//   props.setProgress(10);
+//   setLoading(true);
+
+//   // ✅ sirf local JSON file ko fetch kar rahe hain
+//   const response = await fetch("/sports.json");
+//   props.setProgress(50);
+//   const parsedData = await response.json();
+
+//   props.setProgress(70);
+
+//   // pagination implement karne ke liye slice karenge
+//   const startIndex = (page - 1) * props.pageSize;
+//   const endIndex = startIndex + props.pageSize;
+
+//   setArticles(parsedData.articles.slice(startIndex, endIndex));
+//   setTotalResults(parsedData.articles.length);
+
+//   setLoading(false);
+//   props.setProgress(100);
+// };
+
+
+
+//   const handelNext = () => {
+//     setPage(page + 1);
+//   };
+
+//   const handelPrevious = () => {
+//     setPage(page - 1);
+//   };
+
+//   return (
+//     <div className="container my-3">
+//       <h1 className="text-center my-5">
+//         In {type.charAt(0).toUpperCase() + type.slice(1)}
+//       </h1>
+
+//       <div className="row">
+//         {!loading && articles.length > 0 ? (
+//           articles.map((element, index) => (
+//             <div
+//               className="col-lg-4 col-md-6 mb-4"
+//               key={`${element.url}-${index}`}
+//             >
+//               <NewsItems
+//                 source={element.source?.name || "Unknown"}
+//                 author={element.author || "Unknown"}
+//                 title={element.title || "No Title"}
+//                 newsImage={
+//                   element.urlToImage ||
+//                   "https://townsquare.media/site/366/files/2025/08/attachment-metallica_stephen_talkhouse.jpg?w=980&q=75"
+//                 }
+//                 description={element.description || "No description available."}
+//                 newsPublished={element.publishedAt}
+//                 newsDetails={element.url}
+//               />
+//             </div>
+//           ))
+//         ) : (
+//           <Spinner />
+//         )}
+//       </div>
+
+//       {/* Pagination */}
+//       <div>
+//         <div className="d-none d-lg-block">
+//           <div className="d-flex justify-content-between w-25 m-auto">
+//             <button
+//               disabled={page <= 1}
+//               className="btn btn-dark border border-1"
+//               onClick={handelPrevious}
+//             >
+//               &larr; Previous
+//             </button>
+//             <button
+//               disabled={page + 1 > Math.ceil(totalResults / props.pageSize)}
+//               className="btn btn-dark border border-1"
+//               onClick={handelNext}
+//             >
+//               Next &rarr;
+//             </button>
+//           </div>
+//         </div>
+//         <div className="d-flex justify-content-between w-25 m-auto d-block d-lg-none">
+//           <button
+//             disabled={page <= 1}
+//             className="btn btn-dark border border-1"
+//             onClick={handelPrevious}
+//           >
+//             &larr;
+//           </button>
+//           <button
+//             disabled={page + 1 > Math.ceil(totalResults / props.pageSize)}
+//             className="btn btn-dark border border-1"
+//             onClick={handelNext}
+//           >
+//             &rarr;
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Home;
+
 
 
 // --------------------------------------------------------------------------
